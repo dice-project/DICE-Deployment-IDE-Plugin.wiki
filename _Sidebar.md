@@ -1,4 +1,4 @@
-* [Home](https://github.com/dice-project/DICE_Deployment-IDE-Plugin/wiki)
+* [Home](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/wiki)
 * [Prerequisites](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/wiki/Prerequisites)
 * [Installation](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/wiki/Installation)
 * [Getting Started](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/wiki/Getting-Started)
