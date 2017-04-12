@@ -1,46 +1,118 @@
-In the initial version, the DICE Deployment Service plug-in in Eclipse opens
-a Web user application view of the application's deployment container.
+## Introduction
 
-To start, click on the **Deployment Service** menu and select the **DICE
-Deployments Tool UI** option. This will open a new window of the built-in
-browser, pointing to the view of the container. The address visited depends on
-the [preferences provided](Installation.md).
+The DICE Deployment Service IDE plug-in is a client to the
+[DICE Deployment Service]. The plug-in assumes that your Eclipse project
+contains:
+
+ * an **application blueprint** represented as an **OASIS TOSCA YAML file**,
+ * optionally also a set of **resources** such as scripts, compiled binary
+   files and any other artifacts that should accompany the blueprint. These
+   resources need to be in a **resource folder** within the project.
+
+In the following tutorial we will use the [WikiStats] project as the example.
+The relevant parts of the project have the following structure:
+
+    .
+    ├── blueprints
+    │   ├── fco
+    │   │   └── wikistats-fco-manual.yaml
+    │   └── openstack
+    │       └── wikistats-openstack-manual.yaml
+    ├── lib
+    │   └── wikistats-topology-0.1.0-SNAPSHOT.jar
+    ├── model
+    ├── pom.xml
+    ├── README.md
+    └── src
+
+
+The `lib/` folder does not exist in the project's repository, because it is
+created in the build process, e.g., by running Maven 3:
+
+    mvn package
+
+
+## Using the DICE Deployment Service IDE Plug-in
+
+To deploy this application, click on the **DICE** menu and select the **DICE
+Deployments** option.
 
 ![Deployment Service IDE menu](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/UIMenu.png)
 
-The user interface will first challenge the user for the proper credentials.
+This will open a Run Configurations dialog with the **DICE Deployments**
+selected by default, similar to the one on the following figure:
 
-![Log into DICE deployment service web GUI](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/Login.png)
+![New DICE Deployment run configuration](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/RunConfigurationsNew.png)
 
-Once you log in, you can upload a TOSCA blueprint of an application to
-be deployed. Simple blueprints are available in the [example] folder of the
-DICE Deployment Service repository. Examples of Big Data application blueprints
-are also [available][DIA-examples].
+Click on the **New** button marked on the above figure to obtain a blank
+form for the run (deployment) configuration. We recommend to create one such
+run configuration per blueprint and per target testbed if more than one are
+available. Here is an example configuration for WikiStats on OpenStack:
 
-1. Click on the **Upload Blueprint** button in the deployment container view.
+![Deployment/Run configuration details](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/RunConfigurationDeploymentDetails.png)
 
-![Empty container](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/Container.png)
+* *Name* contains a friendly name of the run/deployment configuration as it
+  appears on the list to the left. This is also the name that will appear on
+  the Eclipse's Run configuration list.
+* *Main blueprint file* is a path to the TOSCA `.yaml` blueprint file to be
+  submitted in deployment.
+* *Resources folder* is an optional folder where any additional project
+  resources and artifacts are stored.
+* *Deployment service* selects from the list of services as set in the
+  [preferences].
+* *Container* selects from the list of virtual deployment container available
+  at this moment at the *Deployment service*. The list gets refreshed on
+  each change of the *Deployment service* selection. You can select any of the
+  available virtual deployment containers, not just the default one set in the
+  [preferences].
 
-2. Select a `.yaml` file containing the blueprint of the application.
-3. Confirm the upload by clicking the **Upload** button.
+To save the configuration, click **Apply** and then **Close**. To save the
+configuration and run the deployment, click **Run** instead.
 
-![Confirm uploaded blueprint](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/UploadConfirm.png)
+Running the deployment transfers all control to the selected DICE Deployment
+Service. It is possible to monitor the status of the deployment in the Container
+List panel:
 
-The deployment process will then proceed unattended. The container view shows
-the progress of the deployment.
+![Virtual deployment container list](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/ContainerList.png)
 
-![Deployment in progress](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/UploadProgress.png)
+If this panel is not visible in your IDE, use **Window** > **Show View** >
+**Other...**.
 
-When the deployment is finished, a table showing output parameters of the
-application will appear. Normally, this shows relevant information on the
-deployed application, such as access point addresses.
+![Virtual deployment container list](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/Window-ShowView-Other.png)
 
-![Deployment outputs](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/DeploymentInputs.png)
+From the list of views, select **Container List**:
 
-To undeploy this application and replace it with a new one, the user needs to
-upload a new blueprint, repeating the steps listed above.
+![Virtual deployment container list](https://github.com/dice-project/DICE-Deployment-IDE-Plugin/raw/master/docs/images/ShowView-ContainerList.png)
 
-The **Undeploy** button tears down the application and frees the resources.
+## Notes about the blueprints
+
+Our example WikiStats blueprint refers to the artifact named
+`wikistats-topology-0.1.0-SNAPSHOT.jar` by the path it will be located in
+the blueprint bundle. Here is a snippet of the relevant node template
+definition:
+
+```yaml
+  wikistats:
+    type: dice.components.storm.Topology
+    properties:
+      application: wikistats-topology-0.1.0-SNAPSHOT.jar
+```
+
+When running a deployment, the plug-in creates a `.tar.gz` bundle with the
+following structure:
+
+    .
+    └── WikiStats
+        ├── blueprint.yaml
+        └── wikistats-topology-0.1.0-SNAPSHOT.jar
+
+The blueprint therefore needs to refer to specific artifacts by a path relative
+to the `blueprint.yaml` file in the bundle. Files stored directly in the
+resources path will appear at the same level in the bundle. Any subfolder
+structure in the resources folder will be copied over into the bundle.
 
 [example]: https://github.com/dice-project/DICE-Deployment-Service/tree/master/example
 [DIA-examples]: https://github.com/dice-project/DICE-Deployment-Examples
+[DICE Deployment Service]: https://github.com/dice-project/DICE-Deployment-Service
+[WikiStats]: https://github.com/dice-project/DICE-WikiStats
+[preferences]: Installation.md

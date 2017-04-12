@@ -1,5 +1,5 @@
 * Java 8
-* Eclipse Neon 4.6.0 or newer
+* Eclipse Neon 2 (version 4.6.2) or newer
 * A [DICE Deployment Service] addressable in the network from the IDE
   workstation.
 
