@@ -1,14 +1,19 @@
 # Installing the plug-in
 
-The plug-in comes pre-installed with the [DICE IDE].
+## DICE Platform (DICE IDE)
+
+The plug-in is already included with the [DICE IDE] installation, so no further action
+is needed. Any minor updates of this version will occur from the following update site:
+
+`http://dice-project.github.io/DICE-Deployment-IDE-Plugin/updates/0.3.1/ide`
+
+## Eclipse
 
 The plug-in requires Eclipse Neon 2 (version 4.6.2) or newer. On an IDE that
-does not have the plug-in installed yet, first add the following update sites (without
-installing anything):
+does not have the plug-in installed yet, add the following update site for
+DICE Deployment Service Eclipse plug-in:
 
-* Orbit: `http://download.eclipse.org/tools/orbit/downloads/drops/R20170307180635/repository`
-* DICE Deployment Service Eclipse plug-in:
-  `http://dice-project.github.io/DICE-Deployment-IDE-Plugin/updates/0.3.0`
+`http://dice-project.github.io/DICE-Deployment-IDE-Plugin/updates/0.3.1`
 
 The plug-in is also available as a download from the GitHub's [release page].
 In this case, please add a local site for DICE Deployment Service Eclipse
@@ -21,9 +26,6 @@ release.
 * Click on the triangle to open the plugins and features: DICE Deployment
   Service Client, DICE Deployment Service Datastore, etc.
 * Select all the plugins and services.
-* **Important**: if you are in the DICE IDE, then deselect DICE Platform
-  compatibility feature. This is there only for the non-DICE IDE Eclipse setup
-  to provide the common elements such as the menu and the properties placeholder.
 * Install the plug-ins.
 
 # Configuring the plug-in
