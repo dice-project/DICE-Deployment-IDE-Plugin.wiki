@@ -5,7 +5,7 @@
 The plug-in is already included with the [DICE IDE] installation, so no further action
 is needed. Any updates will occur from the following update site:
 
-`http://dice-project.github.io/DICE-Deployment-IDE-Plugin/updates`
+`https://dice-project.github.io/DICE-Deployment-IDE-Plugin/updates`
 
 ## Eclipse
 
@@ -13,7 +13,7 @@ The plug-in requires Eclipse Neon 2 (version 4.6.2) or newer. On an IDE that
 does not have the plug-in installed yet, add the following update site for
 DICE Deployment Service Eclipse plug-in:
 
-`http://dice-project.github.io/DICE-Deployment-IDE-Plugin/updates_standalone`
+`https://dice-project.github.io/DICE-Deployment-IDE-Plugin/updates_standalone`
 
 The plug-in is also available as a download from the GitHub's [release page].
 In this case, please add a local site for DICE Deployment Service Eclipse
