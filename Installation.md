@@ -50,7 +50,8 @@ Eclipse workspace.
       a list.
     * *Keystore file*: if the DICE Deployment Service uses HTTPS, then provide the
       file containing the public and private key for the service. Otherwise leave
-      the field blank.
+      the field blank. See instructions on managing the certificates
+      [here](https://github.com/dice-project/DICE-Deployment-Service/blob/master/doc/certificates.md#downloading-server-certificate).
     * *Keystore password*: if the DICE Deployment Service uses HTTPS and the
       keystore is protected with a password, provide the password here. Otherwise
       leave the field blank.
