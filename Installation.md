@@ -56,6 +56,7 @@ Eclipse workspace.
       keystore is protected with a password, provide the password here. Otherwise
       leave the field blank.
     * *Username*: provide your username for the DICE Deployment Service.
+    * *Address*: provide an URL the instance of the DICE Deployment Deployment Service that you are adding. For example: `https://10.10.50.12`
     * *Password*: provide your password for the DICE Deployment Service.
     * *Default container*: if all of the above fields have correct values, this
       drop-down menu will be automatically populated with the list of the
