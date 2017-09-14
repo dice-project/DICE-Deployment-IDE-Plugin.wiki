@@ -34,6 +34,10 @@ created in the build process, e.g., by running Maven 3:
 
 ## Using the DICE Deployment Service IDE Plug-in
 
+Before continuing, please make sure that you have at least one DICE Deployment
+Service instance configured. Please see [Configuring the plug-in] instructions
+for more information.
+
 To deploy this application, click on the **DICE** menu and select the **DICE
 Deployments** option.
 
@@ -116,3 +120,4 @@ structure in the resources folder will be copied over into the bundle.
 [DICE Deployment Service]: https://github.com/dice-project/DICE-Deployment-Service
 [WikiStats]: https://github.com/dice-project/DICE-WikiStats
 [preferences]: Installation.md
+[Configuring the plug-in]: https://github.com/dice-project/DICE-Deployment-IDE-Plugin/wiki/Installation#configuring-the-plug-in
