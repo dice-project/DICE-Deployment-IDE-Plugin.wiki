@@ -48,10 +48,12 @@ Eclipse workspace.
 
     * *Name*: provide a friendly name for the service to easily identify it from
       a list.
-    * *Keystore file*: if the DICE Deployment Service uses HTTPS, then provide the
-      file containing the public and private key for the service. Otherwise leave
-      the field blank. See instructions on managing the certificates
-      [here](https://github.com/dice-project/DICE-Deployment-Service/blob/master/doc/certificates.md#downloading-server-certificate).
+    * *Keystore file*: if the DICE Deployment Service uses HTTPS, then provide a
+      file formatted as a Java compatible certificate store (e.g., `.jks`)
+      containing the web certificate of the service service. Otherwise leave
+      the field blank. See instructions on 
+      [downloading][download-cert] the certificate and [importing][import-cert]
+      it into the kestore.
     * *Keystore password*: if the DICE Deployment Service uses HTTPS and the
       keystore is protected with a password, provide the password here. Otherwise
       leave the field blank.
@@ -82,3 +84,5 @@ of the DICE Deployment Service administration guide for instructions.
 [DICE IDE]: https://github.com/dice-project/DICE-Platform
 [Container management]: https://github.com/dice-project/DICE-Deployment-Service/wiki/Installation#container-management
 [release page]: https://github.com/dice-project/DICE-Deployment-IDE-Plugin/releases
+[download-cert]: https://github.com/dice-project/DICE-Deployment-Service/blob/master/doc/certificates.md#downloading-server-certificate
+[import-cert]: https://github.com/dice-project/DICE-Deployment-Service/blob/master/doc/certificates.md#importing-certificate-into-key-store
