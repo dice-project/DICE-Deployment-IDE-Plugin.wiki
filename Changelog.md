@@ -1,3 +1,18 @@
+## 0.3.2
+
+* Fixed a blocking error in the run configuration dialog, which failed with an error if the project was not a git repository.
+
+## 0.3.1
+
+* Fixed a silent error when creating a run configuration while no services are configured. Now the user gets a descriptive error and an instruction what to do.
+* Users can now save run configurations that do not validate. Saving is possible, but running such configurations is still not possible.
+* Renamed the view group "Delivery Tool" into "DICE Delivery Tool".
+* With each configuration run execution, the plug-in now collects metadata related to the project being deployed. The metadata sent to DICE Deployment Service are used when registering the application with the DICE Monitoring Service.
+* Cheat sheets can now be viewed in random order.
+* Split the update site to separately provide updates for DICE platform and regular Eclipse.
+* Removed the cheat sheets from DICE platform update site to be compliant with the integration process.
+* Removed the optional DICE compatibility feature from the DICE platform update site.
+
 ## 0.3.0 - Intermediate version
 
 * Upgrade to a fully integrated Eclipse plug-in. This removes the web views
