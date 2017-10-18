@@ -1,3 +1,11 @@
+## 0.3.3
+
+* Limits blueprint extensions by default: in the file selection dialog we
+  added a default filter that limits display to `*.yaml`, `*.yml` and
+  `*.txt` files.
+* Fixed a typo in resource selection prompt.
+* Tycho is now at version 1.0.0.
+
 ## 0.3.2
 
 * Fixed a blocking error in the run configuration dialog, which failed with an error if the project was not a git repository.
